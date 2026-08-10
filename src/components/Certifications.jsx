@@ -1,13 +1,14 @@
 import "../styles/Certifications.css";
+
 import {
   FaCertificate,
   FaExternalLinkAlt,
   FaDownload,
 } from "react-icons/fa";
 
-import microsoftAI from "../assets/certificates/microsoft-ai.pdf";
-import microsoftML from "../assets/certificates/microsoft-ml.pdf";
-import ibmPrompt from "../assets/certificates/ibm-prompt.pdf";
+import microsoftAI from "../assets/certificates/microsoft-ai.PDF";
+import microsoftML from "../assets/certificates/microsoft-ml.PDF";
+import ibmPrompt from "../assets/certificates/ibm-prompt.PDF";
 import tcsIon from "../assets/certificates/tcs-ion.pdf";
 import sih from "../assets/certificates/sih2023.pdf";
 
@@ -46,7 +47,7 @@ function Certifications() {
   ];
 
   return (
-    <section id="certifications" className="certifications">
+    <section className="certifications" id="certifications">
 
       <h2 className="section-title">Certifications</h2>
 

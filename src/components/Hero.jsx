@@ -1,4 +1,4 @@
-import resume from "../assets/resume.pdf";
+import resume from "../assets/Resume.pdf";
 import profile from "../assets/profile.jpg";
 import { FaGithub, FaLinkedin, FaDownload } from "react-icons/fa";
 import "../styles/Hero.css";

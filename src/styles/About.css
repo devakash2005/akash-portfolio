@@ -1,0 +1,87 @@
+/* ===========================
+   About
+=========================== */
+
+.about{
+    background:#f8fafc;
+    text-align:center;
+}
+
+.about-text{
+    max-width:850px;
+    margin:0 auto 50px;
+    font-size:18px;
+    line-height:1.9;
+    color:#555;
+}
+
+.about-cards{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:25px;
+}
+
+.about-card{
+    background:white;
+    padding:35px 25px;
+    border-radius:15px;
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+    transition:0.3s ease;
+}
+
+.about-card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 15px 30px rgba(0,0,0,.12);
+}
+
+.about-card h3{
+    color:#38bdf8;
+    font-size:34px;
+    margin-bottom:12px;
+}
+
+.about-card p{
+    color:#555;
+    font-size:16px;
+}
+
+/* ===========================
+   Responsive
+=========================== */
+
+@media (max-width:992px){
+
+    .about-cards{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .about-text{
+        font-size:17px;
+    }
+
+}
+
+@media (max-width:576px){
+
+    .about{
+        padding:70px 5%;
+    }
+
+    .about-cards{
+        grid-template-columns:1fr;
+    }
+
+    .about-text{
+        font-size:16px;
+        line-height:1.8;
+    }
+
+    .about-card{
+        padding:30px 20px;
+    }
+
+    .about-card h3{
+        font-size:30px;
+    }
+
+}

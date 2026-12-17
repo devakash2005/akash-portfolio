@@ -1,49 +1,38 @@
-import "../styles/Education.css";
+import { education, training, achievement } from "../data/content.js";
+import SectionHead from "./SectionHead.jsx";
 
-
-function Education() {
-  const education = [
-    {
-      degree: "Master of Computer Applications (MCA)",
-      college: "The Gandhigram Rural Institute (GRI)",
-      year: "2025 - 2027",
-      score: "Current CGPA: 9.0",
-    },
-    {
-      degree: "Bachelor of Computer Applications (BCA)",
-      college: "GTN Arts College",
-      year: "2022 - 2025",
-      score: "Percentage: 85%",
-    },
-  ];
-
+export default function Education() {
   return (
-    <section id="education" className="education">
+    <section className="section" id="education" aria-labelledby="education-title">
+      <div className="wrap split">
+        <SectionHead id="education-title" title="Education" />
+        <div className="split-body">
+          <ol className="timeline">
+            {education.map((item) => (
+              <li key={item.degree}>
+                <p className="timeline-years">{item.years}</p>
+                <h3>{item.degree}</h3>
+                <p>{item.school}</p>
+                <p className="timeline-score">{item.score}</p>
+              </li>
+            ))}
+          </ol>
 
-      <h2 className="section-title">Education</h2>
-
-      <div className="education-container">
-
-        {education.map((item, index) => (
-          <div className="education-card" key={index}>
-
-            <div className="education-year">
-              {item.year}
-            </div>
-
-            <h3>{item.degree}</h3>
-
-            <h4>{item.college}</h4>
-
-            <p>{item.score}</p>
-
-          </div>
-        ))}
-
+          <h3 className="sub-title">Training and achievements</h3>
+          <ul className="plain-list">
+            <li>
+              <p className="other-name">{achievement.title}</p>
+              <p>{achievement.text}</p>
+            </li>
+            {training.map((item) => (
+              <li key={item.name}>
+                <p className="other-name">{item.name}</p>
+                <p>{item.meta}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
-
     </section>
   );
 }
-
-export default Education;

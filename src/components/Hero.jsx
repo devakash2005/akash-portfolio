@@ -1,67 +1,42 @@
-import resume from "../assets/Resume.pdf";
-import profile from "../assets/profile.jpg";
-import { FaGithub, FaLinkedin, FaDownload } from "react-icons/fa";
-import "../styles/Hero.css";
+import { person } from "../data/content.js";
 
-function Hero() {
+export default function Hero() {
   return (
-    <section className="hero" id="home">
-
-      <div className="hero-text">
-
-        <p className="hello">👋 Hello, I'm</p>
-
-        <h1>Akash S</h1>
-
-        <h2>MCA Student | React Developer</h2>
-
-        <p className="hero-desc">
-          Passionate about building modern web applications and exploring
-          Artificial Intelligence. Currently learning React and creating
-          projects to strengthen my portfolio.
-        </p>
-
-        <div className="hero-buttons">
-
-          <a href={resume} download className="btn primary">
-            <FaDownload />
-            Resume
-          </a>
-
-          <a href="#contact" className="btn secondary">
-            Contact Me
-          </a>
-
+    <section className="hero" id="top" aria-labelledby="hero-title">
+      <div className="wrap hero-grid">
+        <div className="hero-copy">
+          <p className="status hero-step" style={{ "--i": 0 }}>
+            <span className="status-dot" aria-hidden="true" />
+            Open to frontend internships
+          </p>
+          <h1 id="hero-title" className="hero-step" style={{ "--i": 1 }}>
+            Akash S
+          </h1>
+          <p className="lead hero-step" style={{ "--i": 2 }}>
+            I'm a frontend developer building React interfaces, including an Android app with a
+            deep-learning model behind it.
+          </p>
+          <div className="hero-actions hero-step" style={{ "--i": 3 }}>
+            <a className="button" href="#projects">See projects</a>
+            <a className="button button-ghost" href="#contact">Contact me</a>
+          </div>
+          <p className="hero-meta hero-step" style={{ "--i": 4 }}>
+            MCA student at The Gandhigram Rural Institute.
+            <br />
+            Based in {person.location}.
+          </p>
         </div>
 
-        <div className="social-icons">
-
-          <a
-            href="https://github.com/devakash2005"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <FaGithub />
-          </a>
-
-          <a
-            href="https://www.linkedin.com/in/akash-s-15aa7b280"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <FaLinkedin />
-          </a>
-
-        </div>
-
+        <figure className="portrait hero-step" style={{ "--i": 2 }}>
+          <img
+            src={person.photo}
+            alt="Portrait of Akash in a navy suit"
+            width="900"
+            height="1351"
+            fetchPriority="high"
+          />
+        </figure>
       </div>
-
-      <div className="hero-image">
-        <img src={profile} alt="Akash" />
-      </div>
-
     </section>
   );
 }
-
-export default Hero;

@@ -1,35 +1,26 @@
-import "./styles/Global.css";
-import Navbar from "./components/Navbar";
-import Hero from "./components/Hero";
-import About from "./components/About";
-import Skills from "./components/Skills";
-import Projects from "./components/Projects";
-import Education from "./components/Education";
-import Contact from "./components/Contact";
-import Footer from "./components/Footer";
-import Achievements from "./components/Achievements";
-import Certifications from "./components/Certifications";
+import Header from "./components/Header.jsx";
+import Hero from "./components/Hero.jsx";
+import Projects from "./components/Projects.jsx";
+import About from "./components/About.jsx";
+import Education from "./components/Education.jsx";
+import Certificates from "./components/Certificates.jsx";
+import Contact from "./components/Contact.jsx";
+import Footer from "./components/Footer.jsx";
 
-function App() {
+export default function App() {
   return (
     <>
-      <Navbar />
-      <Hero />
-      <About />
-      <Skills />
-      <Projects />
-      <Education /> 
-      <Achievements />
-      <Certifications />
-      <Contact />
-      <Footer /> 
+      <a className="skip-link" href="#main">Skip to content</a>
+      <Header />
+      <main id="main">
+        <Hero />
+        <Projects />
+        <About />
+        <Education />
+        <Certificates />
+        <Contact />
+      </main>
+      <Footer />
     </>
   );
 }
-
-export default App;
-
-
-
-
-

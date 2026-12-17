@@ -1,16 +1,50 @@
-# React + Vite
+# Akash S: Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A personal portfolio built with React and Vite. Plain CSS, no UI framework, and only two font packages as extra dependencies.
 
-Currently, two official plugins are available:
+## Run it locally
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+You need [Node.js](https://nodejs.org) 18 or newer.
 
-## React Compiler
+```bash
+npm install
+npm run dev
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Open the address shown in the terminal (usually http://localhost:5173).
 
-## Expanding the ESLint configuration
+## Build for production
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+npm run build      # creates the dist/ folder
+npm run preview    # serves dist/ locally to check it
+```
+
+Upload the contents of `dist/` to any static host (Vercel, Netlify, GitHub Pages).
+
+## Where to edit things
+
+| What | Where |
+| --- | --- |
+| Text, projects, skills, education, certificates, links | `src/data/content.js` |
+| Colours, fonts, spacing | `:root` at the top of `src/styles/main.css` |
+| Page sections | `src/components/` |
+| Photo, project images | `public/img/` |
+| Resume PDF | `public/Akash_S_Resume.pdf` (replace the file, keep the name) |
+| Certificate PDFs | `public/certificates/` |
+
+## Notes
+
+- The "Download resume" buttons use `public/Akash_S_Resume.pdf`.
+- Project images are WebP files. Replace them with files of the same name, or change the paths in `src/components/Projects.jsx`.
+- After deploying, update the `canonical` and `og:` URLs in `index.html` if your site address changes.
+
+## If Windows blocks the install ("Application Control policy has blocked this file")
+
+Some managed laptops block the native files Vite normally uses. This project's `package.json` already swaps them for WebAssembly versions (see `overrides`), so just run a clean install:
+
+```powershell
+Remove-Item -Recurse -Force node_modules, package-lock.json -ErrorAction SilentlyContinue
+npm install
+npm run dev
+```

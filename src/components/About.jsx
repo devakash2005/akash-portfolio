@@ -1,47 +1,42 @@
-import "../styles/About.css";
+import { about, skills } from "../data/content.js";
+import SectionHead from "./SectionHead.jsx";
 
-function About() {
+export default function About() {
   return (
-    <section id="about" className="about">
+    <section className="section section-tint" id="about" aria-labelledby="about-title">
+      <div className="wrap split">
+        <SectionHead id="about-title" title="About" />
+        <div className="split-body">
+          <div className="prose">
+            {about.paragraphs.map((text) => (
+              <p key={text}>{text}</p>
+            ))}
+          </div>
 
-      <h2 className="section-title">About Me</h2>
+          <dl className="facts">
+            {about.facts.map((fact) => (
+              <div key={fact.label}>
+                <dt>{fact.label}</dt>
+                <dd>{fact.value}</dd>
+              </div>
+            ))}
+          </dl>
 
-      <p className="about-text">
-        I'm <strong>Akash</strong>, a Master of Computer Applications (MCA)
-        student with a strong interest in Frontend Development, Artificial
-        Intelligence, and Machine Learning. I enjoy building responsive web
-        applications using React and continuously improving my technical skills
-        through real-world projects and competitions. My goal is to become a
-        skilled Full Stack Developer while creating innovative solutions that
-        make a positive impact.
-      </p>
-
-      <div className="about-cards">
-
-        <div className="about-card">
-          <h3>5+</h3>
-          <p>Projects Completed</p>
+          <h3 className="sub-title">Skills</h3>
+          <div className="skills">
+            {skills.map((group) => (
+              <div key={group.group}>
+                <h4>{group.group}</h4>
+                <ul>
+                  {group.items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
         </div>
-
-        <div className="about-card">
-          <h3>8+</h3>
-          <p>Technologies Learned</p>
-        </div>
-
-        <div className="about-card">
-          <h3>7+</h3>
-          <p>Certificates Earned</p>
-        </div>
-
-        <div className="about-card">
-          <h3>1st</h3>
-          <p>COGNIA 2026 AI Competition</p>
-        </div>
-
       </div>
-
     </section>
   );
 }
-
-export default About;

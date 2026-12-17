@@ -1,67 +1,39 @@
-import "../styles/Footer.css";
+import { nav, person } from "../data/content.js";
 
-import {
-  FaGithub,
-  FaLinkedin,
-  FaEnvelope,
-  FaArrowUp,
-} from "react-icons/fa";
-
-function Footer() {
+export default function Footer() {
   return (
-    <footer className="footer">
-      <div className="footer-content">
-
-        <h2>Akash</h2>
-
-        <p>
-          React Developer | AI & Machine Learning Enthusiast
-        </p>
-
-        <div className="footer-socials">
-
-          <a
-            href="https://github.com/devakash2005"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="GitHub"
-          >
-            <FaGithub />
-          </a>
-
-          <a
-            href="https://linkedin.com/in/akash-s-15aa7b280"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="LinkedIn"
-          >
-            <FaLinkedin />
-          </a>
-
-          <a
-            href="mailto:devakash.ac@gmail.com"
-            aria-label="Email"
-          >
-            <FaEnvelope />
-          </a>
-
+    <footer className="site-footer">
+      <div className="wrap footer-inner">
+        <div>
+          <p className="footer-name">{person.name}</p>
+          <p className="footer-copy">&copy; {new Date().getFullYear()} Akash S. All rights reserved.</p>
         </div>
 
-        <p className="footer-copy">
-          © 2026 Akash. All Rights Reserved.
-        </p>
+        <nav aria-label="Footer">
+          <ul className="footer-nav">
+            {nav.map((item) => (
+              <li key={item.id}>
+                <a href={`#${item.id}`}>{item.label}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
 
-        <a
-          href="#home"
-          className="back-to-top"
-          aria-label="Back to top"
-        >
-          <FaArrowUp />
-        </a>
-
+        <ul className="footer-social">
+          <li>
+            <a href={person.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+          </li>
+          <li>
+            <a href={person.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          </li>
+          <li>
+            <a href={`mailto:${person.email}`}>Email</a>
+          </li>
+          <li>
+            <a href="#top">Back to top</a>
+          </li>
+        </ul>
       </div>
     </footer>
   );
 }
-
-export default Footer;
